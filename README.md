@@ -5,7 +5,7 @@ Python implementations of eight classical Artificial Intelligence search algorit
 ## Overview
 
 This project demonstrates how different search strategies explore a state-space graph to find a path from a user-selected start node to a goal node. Each algorithm is implemented independently in its own module with consistent return structures (`path`, `cost`, `expanded_nodes`, and `status`), making it easy to compare exploration orders, path lengths, path costs, and cutoff or failure behavior side by side.
-
+ 
 ## Implemented Algorithms
 
 ### Uninformed (Blind) Search

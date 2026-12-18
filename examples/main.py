@@ -15,6 +15,7 @@ from uninformed_search.depth_first_search import depth_first_search
 from uninformed_search.depth_limited_search import depth_limited_search
 from uninformed_search.iterative_deepening_search import iterative_deepening_search
 from uninformed_search.uniform_cost_search import uniform_cost_search
+from wumpus_world.wumpus_world import main as run_wumpus_world
 
 
 # Clear the terminal screen on Windows, Linux, and macOS.
@@ -40,6 +41,8 @@ def display_menu():
     print("INFORMED SEARCH")
     print("7. Greedy Best-First Search")
     print("8. A* Search\n")
+    print("AI PROBLEM ENVIRONMENT")
+    print("9. Wumpus World\n")
     print("0. Exit\n")
 
 
@@ -144,8 +147,15 @@ def main():
                 print("Exiting program. Goodbye!")
                 break
 
-            if choice not in {"1", "2", "3", "4", "5", "6", "7", "8"}:
-                print("Invalid choice. Please select a number between 0 and 8.")
+            if choice not in {"1", "2", "3", "4", "5", "6", "7", "8", "9"}:
+                print("Invalid choice. Please select a number between 0 and 9.")
+                continue
+
+            if choice == "9":
+                clear_screen()
+                run_wumpus_world()
+                input("\nPress Enter to return to the main menu...")
+                clear_screen()
                 continue
 
             if choice in {"1", "3", "4", "5", "6"}:

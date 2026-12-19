@@ -15,7 +15,7 @@ from uninformed_search.depth_first_search import depth_first_search
 from uninformed_search.depth_limited_search import depth_limited_search
 from uninformed_search.iterative_deepening_search import iterative_deepening_search
 from uninformed_search.uniform_cost_search import uniform_cost_search
-from wumpus_world.wumpus_world import main as run_wumpus_world
+from wumpus_world.wumpus_world import create_environment, run_simulation
 
 
 # Clear the terminal screen on Windows, Linux, and macOS.
@@ -136,6 +136,65 @@ def display_result(algorithm_name, start_node, goal_node, result):
     print("\n========================================")
 
 
+# Display a short introduction to Wumpus World before requesting the gold position.
+def display_wumpus_intro(start_position, grid_size):
+    print("========== WUMPUS WORLD ==========")
+    print(
+        f"A {grid_size}x{grid_size} cave simulation using Knowledge-Based Reasoning and BFS."
+    )
+    print(
+        f"The agent starts at {start_position} and explores safe cells to find the gold.\n"
+    )
+
+
+# Prompt and validate the gold row and column inside the 4x4 grid.
+def read_gold_position():
+    environment = create_environment()
+    grid_size = environment["grid_size"]
+    start_position = environment["start_position"]
+    occupied_cells = {environment["wumpus_position"]} | environment["pit_positions"]
+
+    display_wumpus_intro(start_position, grid_size)
+
+    while True:
+        raw_row = input(f"Enter gold row (1-{grid_size}): ").strip()
+        raw_col = input(f"Enter gold column (1-{grid_size}): ").strip()
+
+        try:
+            row = int(raw_row)
+            col = int(raw_col)
+        except ValueError:
+            print("Invalid input. Please enter whole numbers.\n")
+            continue
+
+        if not (1 <= row <= grid_size and 1 <= col <= grid_size):
+            print(f"Out of bounds. Enter row and column between 1 and {grid_size}.\n")
+            continue
+
+        gold_position = (row, col)
+        if gold_position == start_position:
+            print(f"Gold cannot be placed at the starting cell {start_position}.\n")
+            continue
+        if gold_position in occupied_cells:
+            print("This position is already occupied. Enter another position.\n")
+            continue
+
+        return gold_position
+
+
+# Display the final Wumpus World simulation result on a clean terminal screen.
+def display_wumpus_result(result):
+    formatted_path = " -> ".join(str(cell) for cell in result["path"])
+    print("========== WUMPUS WORLD RESULT ==========\n")
+    print(f"Status        : {result['status']}")
+    print(f"Gold Found    : {'Yes' if result['gold_found'] else 'No'}")
+    print(f"Gold Position : {result['gold_position']}")
+    print(f"Path Taken    : {formatted_path}")
+    print(f"Total Steps   : {result['total_steps']}")
+    print(f"Message       : {result['message']}")
+    print("\n=========================================")
+
+
 # Run the interactive menu loop for demonstrating each search algorithm.
 def main():
     while True:
@@ -153,7 +212,10 @@ def main():
 
             if choice == "9":
                 clear_screen()
-                run_wumpus_world()
+                gold_position = read_gold_position()
+                result = run_simulation(gold_position)
+                clear_screen()
+                display_wumpus_result(result)
                 input("\nPress Enter to return to the main menu...")
                 clear_screen()
                 continue
